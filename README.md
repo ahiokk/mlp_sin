@@ -1,38 +1,22 @@
-# MLP на NumPy — аппроксимация функции sin(x)
+# Learning sin(x) with a NumPy neural network
 
-Простая реализация **многослойного персептрона (MLP)** без фреймворков, только на `NumPy`.  
-Модель обучается аппроксимировать функцию `sin(x)` на отрезке `[-2π, 2π]`.  
-В процессе обучения визуализируется график функции и снижение ошибки (MSE).
+[Read in Russian](README_RU.md)
 
----
+I implemented the forward pass and backpropagation in NumPy to see how a small multilayer perceptron fits `sin(x)` on the interval `[-2π, 2π]`.
 
-## Основные возможности
-- Реализация прямого и обратного прохода (forward / backward propagation)
-- Поддержка активаций: `tanh`, `sigmoid`, `relu`
-- Обучение методом градиентного спуска
-- Графики:
-  - Потери (MSE) по эпохам
-  - Сравнение реальной функции `sin(x)` и предсказаний модели
+## Run the experiment
 
----
+```bash
+python -m pip install numpy matplotlib
+python mlp_sin.py
+```
 
-## Структура проекта
-project/
-│
-├── mlp_sin.py # Основной скрипт с реализацией и обучением
-└── README.md # Описание проекта
+[The script](mlp_sin.py) trains the network with gradient descent and plots both the mean squared error over time and the predicted curve alongside the sine function.
 
----
+The example uses a single input, 30 hidden units and a single output.
 
-## Как работает MLP
-
-Архитектура сети задаётся списком слоёв:
 ```python
 model = MLP([1, 30, 1], activation='tanh')
 ```
 
-входной слой: 1 нейрон
-
-скрытый слой: 30 нейронов
-
-выходной слой: 1 нейрон
+To compare activation functions, change `tanh` to `sigmoid` or `relu` and run the script again.
